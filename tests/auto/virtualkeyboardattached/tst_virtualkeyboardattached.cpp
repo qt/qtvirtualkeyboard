@@ -7,6 +7,10 @@
 #include <QFileInfo>
 #include <QDir>
 
-static bool s_configEnv = qputenv("QT_IM_MODULE", QByteArray("qtvirtualkeyboard"));
+static const bool s_configEnv = []{
+    qputenv("QT_IM_MODULE",  "qtvirtualkeyboard");
+    qputenv("QT_IM_MODULES", "qtvirtualkeyboard");
+    return true;
+}();
 
 QUICK_TEST_MAIN(virtualkeyboardattached)
