@@ -5,7 +5,11 @@
 #include <QQuickView>
 #include <QQuickItem>
 
-static bool moduleEnv = qputenv("QT_IM_MODULE", QByteArray("qtvirtualkeyboard"));
+static bool moduleEnv = []{
+    qputenv("QT_IM_MODULE",  "qtvirtualkeyboard");
+    qputenv("QT_IM_MODULES", "qtvirtualkeyboard");
+    return true;
+}();
 
 class tst_QmlInputMethod : public QObject
 {
