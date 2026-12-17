@@ -35,12 +35,12 @@ qhp.QtVirtualKeyboard.subprojects = manual examples classes qmltypes
 
 qhp.QtVirtualKeyboard.subprojects.classes.title = C++ Classes
 qhp.QtVirtualKeyboard.subprojects.classes.indexTitle = Qt Virtual Keyboard C++ Classes
-qhp.QtVirtualKeyboard.subprojects.classes.selectors = class doc:headerfile
+qhp.QtVirtualKeyboard.subprojects.classes.selectors = class namespace headerfile
 qhp.QtVirtualKeyboard.subprojects.classes.sortPages = true
 
 qhp.QtVirtualKeyboard.subprojects.qmltypes.title = QML Types
 qhp.QtVirtualKeyboard.subprojects.qmltypes.indexTitle = Qt Virtual Keyboard QML Types
-qhp.QtVirtualKeyboard.subprojects.qmltypes.selectors = qmlclass
+qhp.QtVirtualKeyboard.subprojects.qmltypes.selectors = qmltype
 qhp.QtVirtualKeyboard.subprojects.qmltypes.sortPages = true
 
 qhp.QtVirtualKeyboard.subprojects.examples.title = Examples
