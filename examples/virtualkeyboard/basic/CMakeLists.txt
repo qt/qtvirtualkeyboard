@@ -4,8 +4,6 @@
 cmake_minimum_required(VERSION 3.16)
 project(basic LANGUAGES CXX)
 
-set(CMAKE_AUTOMOC ON)
-
 if(NOT DEFINED INSTALL_EXAMPLESDIR)
     set(INSTALL_EXAMPLESDIR "examples")
 endif()
@@ -13,9 +11,12 @@ endif()
 set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}/virtualkeyboard/basic")
 
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Qml Quick OPTIONAL_COMPONENTS Multimedia)
+
 if(QT_FEATURE_static)
     find_package(Qt6 REQUIRED COMPONENTS Svg)
 endif()
+
+qt_standard_project_setup()
 
 qt_add_executable(basic
     main.cpp
@@ -26,16 +27,16 @@ set_target_properties(basic PROPERTIES
     MACOSX_BUNDLE TRUE
 )
 
-target_link_libraries(basic PUBLIC
-    Qt::Core
-    Qt::Gui
-    Qt::Qml
-    Qt::Quick
+target_link_libraries(basic PRIVATE
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Qml
+    Qt6::Quick
 )
 
-if(TARGET Qt::Multimedia)
+if(TARGET Qt6::Multimedia)
     # See QTBUG-122607
-    target_link_libraries(basic PRIVATE Qt::Multimedia)
+    target_link_libraries(basic PRIVATE Qt6::Multimedia)
 endif()
 
 # Resources:
@@ -50,7 +51,7 @@ set(demo_resource_files
     "content/TextField.qml"
 )
 
-qt6_add_resources(basic "demo"
+qt_add_resources(basic "demo"
     PREFIX
         "/"
     FILES
@@ -59,16 +60,16 @@ qt6_add_resources(basic "demo"
 
 if(QT_FEATURE_static)
     target_link_libraries(basic PRIVATE
-        Qt::Svg
+        Qt6::Svg
     )
     qt_import_plugins(basic
-        INCLUDE Qt::QVirtualKeyboardPlugin
+        INCLUDE Qt6::QVirtualKeyboardPlugin
     )
 endif()
 
-if(ANDROID AND TARGET Qt::Multimedia)
+if(ANDROID AND TARGET Qt6::Multimedia)
     qt_import_plugins(basic
-        INCLUDE Qt::QAndroidMediaPlugin
+        INCLUDE Qt6::QAndroidMediaPlugin
     )
 endif()
 
